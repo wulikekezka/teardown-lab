@@ -1,0 +1,15 @@
+{
+  "name": "teardown-lab",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Teardown Lab — 纯 WebGL 三维硬件科普拆解互动工作台（零外部构建依赖）",
+  "scripts": {
+    "dev": "node tools/dev-server.mjs",
+    "dev:static": "python -m http.server 8010 --bind 127.0.0.1 --directory prototype",
+    "proxy": "node server/vision-proxy.mjs",
+    "proxy:mock": "node -e \"process.env.VISION_MOCK='1'; import('./server/vision-proxy.mjs')\"",
+    "sync:site": "node tools/sync-site.mjs",
+    "check": "node -e \"import('node:fs').then(async fs=>{const cp=await import('node:child_process');const p=await import('node:path');const walk=(d,o=[])=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=p.join(d,e.name);if(e.isDirectory()){if(e.name!=='vendor')walk(f,o)}else if(/\\.(js|mjs)$/.test(e.name))o.push(f)}return o};const all=[...walk('prototype'),...walk('server'),...walk('tools')];for(const f of all){const r=cp.spawnSync(process.execPath,['--check',f],{encoding:'utf8'});if(r.status){console.error(f,r.stderr);process.exit(1)}}console.log('Syntax OK:',all.length,'files')})\""
+  }
+}

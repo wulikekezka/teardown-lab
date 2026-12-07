@@ -1,0 +1,61 @@
+{
+  "asset": "mouse-ergo-cad",
+  "version": 2,
+  "generator": "build123d-opencascade",
+  "meta": {
+    "W": 65,
+    "D": 125,
+    "fit": { "scale": 1000, "offset": [0, 0, 0], "rotYDeg": 180 },
+    "spec": {
+      "gap": 34,
+      "viewDist": 370,
+      "viewMin": 130,
+      "focusMin": 80,
+      "totalPoints": 360000,
+      "defaultGroup": "shell"
+    }
+  },
+  "groups": [
+    { "id": "base",     "name": "底壳", "color": "#4a525e", "count": 23000, "outer": true, "visibleAtRest": true, "explodeDir": [0, 1, 0], "explodeTravel": 0,   "parts": "人体工学炭黑托盘 · 光滑 U 形纯白 PTFE 脚贴 · 中心椭圆光学环" },
+    { "id": "battery",  "name": "电池", "color": "#9aa4b2", "count": 9000,  "baseMat": 1,   "explodeDir": [0, 1, 0], "explodeTravel": 26,  "parts": "圆角鼓包铝塑软包锂电池 · 琥珀金高温胶带 · 三色弯曲排线与 JST 插头" },
+    { "id": "board",    "name": "主板", "color": "#3f9c72", "count": 26000, "baseMat": 2,   "explodeDir": [0, 1, 0], "explodeTravel": 58,  "parts": "异形绿 PCB · 左右微动 · 滚轮编码器 · 中键微动 · USB-C · 光学传感器 · 侧键小板" },
+    { "id": "controls", "name": "滚轮", "color": "#b9c2cc", "count": 10000, "outer": true, "visibleAtRest": true, "explodeDir": [0, 1, 0], "explodeTravel": 90,  "parts": "28 齿精细刻度黑胶圈 · 6 辐条镂空金属轮毂 · 贯穿钢轴" },
+    { "group": "shell", "id": "shell", "name": "上壳", "color": "#dfe7f2", "count": 32000, "outer": true, "visibleAtRest": true, "wireBase": 0.05, "explodeDir": [0, 1, 0], "explodeTravel": 124, "parts": "右倾人体工学掌托壳 · 圆角分体左右主键 · 跑道滚轮槽 · 左侧水平双侧键" }
+  ],
+  "parts": [
+    { "group": "shell", "name": "掌托壳", "node": "palm_shell", "accent": 1 },
+    { "group": "shell", "name": "左键", "node": "btn_left", "accent": 1 },
+    { "group": "shell", "name": "右键", "node": "btn_right", "accent": 1 },
+    { "group": "shell", "name": "滚轮槽内衬", "node": "wheel_well" },
+    { "group": "shell", "name": "侧键 · 前进", "node": "side_fwd", "accent": 0.98 },
+    { "group": "shell", "name": "侧键 · 后退", "node": "side_back", "accent": 0.98 },
+    { "group": "controls", "name": "滚轮", "node": "scroll_tire", "subs": [
+      { "name": "刻度胶圈", "node": "scroll_tire" },
+      { "name": "辐条轮毂与钢轴", "node": "scroll_hub" }
+    ] },
+    { "group": "board", "name": "异形 PCB 板", "node": "pcb_board" },
+    { "group": "board", "name": "左键微动", "node": "switch_left", "subs": [
+      { "name": "微动本体", "node": "switch_left" },
+      { "name": "蓝色触发点", "node": "switch_left_plunger" }
+    ] },
+    { "group": "board", "name": "右键微动", "node": "switch_right", "subs": [
+      { "name": "微动本体", "node": "switch_right" },
+      { "name": "蓝色触发点", "node": "switch_right_plunger" }
+    ] },
+    { "group": "board", "name": "滚轮编码器", "node": "scroll_encoder" },
+    { "group": "board", "name": "中键微动", "node": "switch_middle", "subs": [
+      { "name": "微动本体", "node": "switch_middle" },
+      { "name": "红色触发点", "node": "switch_middle_dot" }
+    ] },
+    { "group": "board", "name": "USB-C 接口", "node": "usbc_port" },
+    { "group": "board", "name": "光学传感器", "node": "optical_sensor", "subs": [
+      { "name": "传感器芯片", "node": "optical_sensor" },
+      { "name": "金属屏蔽盖", "node": "sensor_shield" }
+    ] },
+    { "group": "board", "name": "主控 MCU 与晶振", "nodes": ["wireless_mcu", "crystal_osc", "jst_socket"] },
+    { "group": "board", "name": "侧键微动小板", "nodes": ["side_daughterboard", "side_switches"] },
+    { "group": "battery", "name": "软包锂电池", "nodes": ["lipo_battery", "kapton_tape", "battery_wire_0", "battery_wire_1", "battery_wire_2", "battery_jst_plug"] },
+    { "group": "base", "name": "炭黑底壳", "node": "base_tray" },
+    { "group": "base", "name": "PTFE 特氟龙脚贴", "nodes": ["ptfe_skate_front", "ptfe_skate_rear", "ptfe_skate_ring"] }
+  ]
+}

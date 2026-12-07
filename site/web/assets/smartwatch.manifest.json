@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "device": "smartwatch",
+  "meta": {
+    "W": 42,
+    "D": 13,
+    "fit": { "scale": 1000, "offset": [0, 0, 0], "rotYDeg": 0 },
+    "spec": {
+      "statusSize": "约 40 × 46 × 12.2 mm",
+      "gap": 18,
+      "viewDist": 230,
+      "viewMin": 80,
+      "focusMin": 40,
+      "totalPoints": 300000,
+      "defaultGroup": "glass"
+    }
+  },
+  "materials": {
+    "acrylic": 3,
+    "aluminum": 1,
+    "anodized_28b878": 5,
+    "brass": 6,
+    "plastic": 3,
+    "soldermask_green_matte": 2,
+    "stainless": 1
+  },
+  "groups": [
+    {
+      "id": "back_sensor",
+      "name": "陶瓷底壳与心率传感",
+      "color": "#222832",
+      "count": 20000,
+      "outer": true,
+      "visibleAtRest": true,
+      "baseMat": 3,
+      "wireBase": 0.08,
+      "explodeDir": [0, 0, -1],
+      "explodeTravel": 46,
+      "parts": "氧化锆亲肤陶瓷背壳 · 蓝宝石透光窗 · PPG 光学心率与血氧传感器阵列"
+    },
+    {
+      "id": "watch_power",
+      "name": "电池与线性马达",
+      "color": "#b4bec8",
+      "count": 16000,
+      "outer": false,
+      "visibleAtRest": false,
+      "baseMat": 1,
+      "wireBase": 0.12,
+      "explodeDir": [0, 0, -1],
+      "explodeTravel": 20,
+      "parts": "微型高压软包锂电池 · 手腕轻拍线性触感马达"
+    },
+    {
+      "id": "sip_board",
+      "name": "SiP 高密主板",
+      "color": "#246e50",
+      "count": 16000,
+      "outer": false,
+      "visibleAtRest": false,
+      "baseMat": 2,
+      "wireBase": 0.12,
+      "explodeDir": [0, 0, 1],
+      "explodeTravel": 14,
+      "parts": "系统级封装 SiP 芯片模组 · 蓝牙/GPS 射频电路 · 防水气压高度计"
+    },
+    {
+      "id": "case_mid",
+      "name": "金属表壳与表冠",
+      "color": "#cfd8e4",
+      "count": 22000,
+      "outer": true,
+      "visibleAtRest": true,
+      "baseMat": 1,
+      "wireBase": 0.08,
+      "explodeDir": [0, 0, 1],
+      "explodeTravel": 34,
+      "parts": "CNC 航空铝防水中框与表耳 · 旋转数码表冠与侧边快捷按键"
+    },
+    {
+      "id": "glass",
+      "name": "弧面表镜与屏幕",
+      "color": "#141a24",
+      "count": 20000,
+      "outer": true,
+      "visibleAtRest": true,
+      "baseMat": 3,
+      "wireBase": 0.06,
+      "explodeDir": [0, 0, 1],
+      "explodeTravel": 54,
+      "parts": "2.5D 弧面强化玻璃表镜 · 高亮 LTPO AMOLED 面板 · 柔性排线"
+    }
+  ],
+  "parts": [
+    {
+      "group": "back_sensor",
+      "name": "氧化锆陶瓷亲肤背壳",
+      "nodes": ["ceramic_back"],
+      "edu": {
+        "tag": "结构外壳",
+        "role": "全天候紧贴手腕皮肤，既耐磨防过敏又允许磁吸无线充电穿透",
+        "principle": "氧化锆陶瓷莫氏硬度接近蓝宝石且生物相容性极佳，耐汗液侵蚀",
+        "material": "高致密微晶氧化锆陶瓷",
+        "tip": "佩戴过松会让底壳与皮肤产生缝隙漏光，显著降低心率与血氧测算准确度"
+      }
+    },
+    {
+      "group": "back_sensor",
+      "name": "PPG 光学心率与血氧模组",
+      "nodes": [
+        "ppg_window", "ppg_green_led",
+        "ppg_photodiodes/part17", "ppg_photodiodes/part18", "ppg_photodiodes/part19", "ppg_photodiodes/part20"
+      ],
+      "edu": {
+        "tag": "生物传感",
+        "role": "无创监测静息/运动心率、血氧饱和度与睡眠呼吸变化",
+        "principle": "绿光/红外 LED 照射皮下毛细血管，光电二极管捕获血液随脉搏周期性吸收光强的微弱变化",
+        "material": "蓝宝石光学视窗 + LED 阵列 + 光电二极管",
+        "tip": "运动时手表背面亮起的绿光，正是 PPG 光电容积脉搏波传感器在高速采样"
+      }
+    },
+    {
+      "group": "watch_power",
+      "name": "微型软包锂电池",
+      "nodes": ["watch_battery", "battery_kapton"],
+      "edu": {
+        "tag": "能源供电",
+        "role": "为亮屏显示、蓝牙连接、独立 GPS 定位与健康监测持续供电",
+        "principle": "硬币大小空间内仅能容纳约 300~500mAh 电量，高度依赖协处理器超低功耗休眠调度",
+        "material": "高压铝塑膜软包锂聚合物电芯",
+        "tip": "开启常亮表盘与连续户外双频 GPS 是智能手表最耗电的两项功能"
+      }
+    },
+    {
+      "group": "watch_power",
+      "name": "微型线性触感马达",
+      "nodes": ["taptic_motor"],
+      "edu": {
+        "tag": "动力执行",
+        "role": "在通知提醒、闹钟和旋转表冠时带来宛如轻拍手腕的细腻触感",
+        "principle": "微型直线电磁谐振机构可在 10 毫秒内精确输出单次点震脉冲，安静无杂音",
+        "material": "微型不锈钢壳 + 钕磁体 + 铜线圈",
+        "tip": "静音模式下靠腕上轻震即可及时提醒重要消息，完全不打扰身边人"
+      }
+    },
+    {
+      "group": "sip_board",
+      "name": "高集成 SiP 系统级封装主板",
+      "nodes": ["sip_pcb", "sip_module"],
+      "edu": {
+        "tag": "核心芯片",
+        "role": "把处理器、内存、Wi-Fi、蓝牙、GPS 与电源管理压缩进邮票大小的密封模块",
+        "principle": "SiP（系统级封装）将整套微型电脑器件高密贴装后环氧灌封并金属溅射屏蔽，省空间且防震防潮",
+        "material": "高密封装基板 + 金属溅射屏蔽层",
+        "tip": "正是 SiP 微型化工艺让手表在几克重量内拥有了堪比早期智能手机的算力"
+      }
+    },
+    {
+      "group": "case_mid",
+      "name": "CNC 防水金属表壳与表耳",
+      "nodes": ["cnc_watch_case/part4", "cnc_watch_case/part5", "cnc_watch_case/part6"],
+      "accent": 1,
+      "edu": {
+        "tag": "结构外壳",
+        "role": "抵御日常磕碰并提供 50 米级防水密封腔体，上下表耳用于快拆表带",
+        "principle": "高精度 CNC 加工配合表镜与底壳防水密封胶圈，防止游泳水压渗入",
+        "material": "航空铝合金 / 钛金属 CNC 一体成型",
+        "tip": "防水手表不宜戴着蒸桑拿或洗热水澡，高温水蒸气会加速防水密封胶圈老化"
+      }
+    },
+    {
+      "group": "case_mid",
+      "name": "旋转数码表冠与侧边键",
+      "nodes": ["digital_crown/part7", "digital_crown/part8"],
+      "edu": {
+        "tag": "操控输入",
+        "role": "小屏幕上流畅缩放地图、翻阅长列表并一键返回表盘",
+        "principle": "内部通过光电或霍尔磁编码器读取旋转角度，无需机械轴直穿防水内腔",
+        "material": "精加工不锈钢旋钮 + 密封 O 型防水圈",
+        "tip": "若表冠沾染汗渍变涩，可在清水下轻冲同时旋转几圈即可恢复顺滑"
+      }
+    },
+    {
+      "group": "glass",
+      "name": "2.5D 弧面 AMOLED 显示表镜",
+      "nodes": ["oled_crystal", "oled_active", "oled_fpc"],
+      "edu": {
+        "tag": "显示交互",
+        "role": "户外强光下清晰显示时间与运动数据，支持 1Hz 超低功耗常亮",
+        "principle": "LTPO 背板技术可在静止看表时把刷新率动态降到每秒 1 次，大幅延长续航",
+        "material": "强化弧面玻璃 / 蓝宝石表镜 + AMOLED 面板",
+        "tip": "抬腕亮屏依靠内部三轴加速度计与陀螺仪实时识别翻转手腕姿态触发"
+      }
+    }
+  ]
+}

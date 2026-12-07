@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "device": "powerbank",
+  "meta": {
+    "W": 72,
+    "D": 24,
+    "fit": { "scale": 1000, "offset": [0, 0, 0], "rotYDeg": 0 },
+    "spec": {
+      "statusSize": "约 72 × 136 × 24 mm",
+      "gap": 28,
+      "viewDist": 410,
+      "viewMin": 140,
+      "focusMin": 70,
+      "totalPoints": 320000,
+      "defaultGroup": "top_cover"
+    }
+  },
+  "materials": {
+    "acrylic": 3,
+    "aluminum": 1,
+    "anodized_28749c": 0,
+    "mold_compound_black": 3,
+    "plastic": 0,
+    "soldermask_green_matte": 2,
+    "stainless": 1
+  },
+  "groups": [
+    {
+      "id": "bottom_case",
+      "name": "一体化铝壳",
+      "color": "#cfd8e4",
+      "count": 24000,
+      "outer": true,
+      "visibleAtRest": true,
+      "baseMat": 1,
+      "wireBase": 0.06,
+      "explodeDir": [0, 0, -1],
+      "explodeTravel": 58,
+      "parts": "一体成型阳极氧化铝主壳 · 顶部三口快充开槽 · 侧边电量检测按键"
+    },
+    {
+      "id": "cells",
+      "name": "21700 圆柱电芯组",
+      "color": "#3a89aa",
+      "count": 20000,
+      "outer": false,
+      "visibleAtRest": false,
+      "baseMat": 0,
+      "wireBase": 0.12,
+      "explodeDir": [0, 0, -1],
+      "explodeTravel": 20,
+      "parts": "3 节 21700 高密度动力锂电芯 · 镀镍钢带点焊汇流排"
+    },
+    {
+      "id": "power_pcb",
+      "name": "双向快充主板",
+      "color": "#246e50",
+      "count": 18000,
+      "outer": false,
+      "visibleAtRest": false,
+      "baseMat": 2,
+      "wireBase": 0.12,
+      "explodeDir": [0, 0, 1],
+      "explodeTravel": 22,
+      "parts": "双向升降压电源 PCB · 大电流功率电感 · PD 协议芯片 · 2C1A 快充接口"
+    },
+    {
+      "id": "top_cover",
+      "name": "前面板与数显屏",
+      "color": "#e7edf5",
+      "count": 22000,
+      "outer": true,
+      "visibleAtRest": true,
+      "baseMat": 0,
+      "wireBase": 0.06,
+      "explodeDir": [0, 0, 1],
+      "explodeTravel": 60,
+      "parts": "与一体主壳平口密合的磨砂前面板 · 嵌入式 LED 数字电量显示屏"
+    }
+  ],
+  "parts": [
+    {
+      "group": "bottom_case",
+      "name": "一体成型铝合金主壳",
+      "nodes": ["unibody_shell", "power_button"],
+      "accent": 1,
+      "accentNodes": ["unibody_shell"],
+      "edu": {
+        "tag": "结构外壳",
+        "role": "一体包裹电芯防止磕碰挤压，并充当高功率快充的大面积金属散热片",
+        "principle": "无缝一体拉伸腔体抗弯强度极高，侧边微动按键唤醒电量数显与小电流模式",
+        "material": "阳极氧化铝合金 + V0 级阻燃内衬",
+        "tip": "如果充电宝外壳出现鼓包或发热发烫，说明电芯老化产气，应立即停用"
+      }
+    },
+    {
+      "group": "cells",
+      "name": "3×21700 圆柱电芯阵列",
+      "nodes": ["cyl_cells/part3", "cyl_cells/part4", "cyl_cells/part5"],
+      "edu": {
+        "tag": "能源供电",
+        "role": "储存电能的核心仓库，3 节 21700 电芯可提供约 15000mAh 澎湃能量",
+        "principle": "“21700”意为直径 21mm、高 70mm 的钢壳圆柱锂电芯，耐挤压且大倍率放电稳定",
+        "material": "不锈钢壳体锂离子电芯 + 绝缘热缩套管",
+        "tip": "民航规定随身携带的充电宝额定能量不得超过 100Wh（约 27000mAh）"
+      }
+    },
+    {
+      "group": "cells",
+      "name": "点焊镍带汇流排",
+      "nodes": [
+        "nickel_busbars/part6", "nickel_busbars/part7", "nickel_busbars/part8", "nickel_busbars/part9",
+        "nickel_busbars/part10", "nickel_busbars/part11", "nickel_busbars/part12", "nickel_busbars/part13"
+      ],
+      "edu": {
+        "tag": "大电流导电",
+        "role": "将多节电芯牢固串并联并把超大放电电流低损耗导入快充主板",
+        "principle": "工厂使用脉冲精密点焊把镍带瞬时熔接在电极帽上，避免普通电烙铁高温伤及电芯",
+        "material": "高导电纯镍带 / 镀镍钢带",
+        "tip": "低内阻汇流排能显著减少百瓦快充时的额外发热损耗"
+      }
+    },
+    {
+      "group": "power_pcb",
+      "name": "双向升降压电源 PCB",
+      "nodes": ["power_pcb", "pd_controller_ic"],
+      "edu": {
+        "tag": "电路主板",
+        "role": "与手机/笔记本握手 PD 快充协议并完成充放电保护与电量计量",
+        "principle": "实时监测电压、电流与 NTC 温度，在过流、过压或短路瞬间微秒级切断输出",
+        "material": "加厚铜箔 FR-4 电源板 + PD 协议主控芯片",
+        "tip": "标称 10000mAh 实际充出约 6000mAh，是因为 3.7V 升压到 5V 存在电压换算与电路转换损耗"
+      }
+    },
+    {
+      "group": "power_pcb",
+      "name": "大电流功率电感",
+      "nodes": ["power_inductor"],
+      "edu": {
+        "tag": "升降压核心",
+        "role": "在每秒数十万次开关中储存和释放磁能，把 3.7V 电芯电压升压到 9V~20V",
+        "principle": "与功率 MOS 管组成 Buck-Boost 升降压电路，决定移动电源最高快充功率",
+        "material": "一体成型合金磁粉芯 + 扁平粗铜线",
+        "tip": "高功率快充时充电宝顶部微微温热，主要热量就来自这颗电感与升降压芯片"
+      }
+    },
+    {
+      "group": "power_pcb",
+      "name": "2×USB-C 与 USB-A 快充口",
+      "nodes": ["fast_charge_ports/part17", "fast_charge_ports/part18", "fast_charge_ports/part19"],
+      "edu": {
+        "tag": "接口传输",
+        "role": "支持多台设备同时快充，其中 USB-C 口兼具双向大功率输入与输出",
+        "principle": "内部 CC 通信引脚负责传输快充握手数据包，大电流金属弹片降低接触电阻",
+        "material": "加厚不锈钢外壳 + 高弹镀金铜合金弹片",
+        "tip": "给笔记本快充时请认准支持高功率 PD 输出的 USB-C 接口并搭配 E-Marker 线缆"
+      }
+    },
+    {
+      "group": "top_cover",
+      "name": "平口密合前面板",
+      "nodes": ["front_faceplate"],
+      "accent": 1,
+      "edu": {
+        "tag": "结构外壳",
+        "role": "与一体主壳平口无缝封合，隔离内部高压升降压电路并呈现整洁外观",
+        "principle": "采用超声波精密焊接或隐藏卡扣与主壳齐平锁死，防尘抗摔",
+        "material": "细磨砂 V0 级阻燃 PC/ABS",
+        "tip": "一体化主壳配平口前盖让机身侧面彻底没有拼合中缝，握感更顺滑"
+      }
+    },
+    {
+      "group": "top_cover",
+      "name": "嵌入式 LED 电量数显窗",
+      "nodes": ["led_display"],
+      "edu": {
+        "tag": "显示交互",
+        "role": "直观显示精确剩余电量百分比与快充激活图标",
+        "principle": "库仑计芯片积分统计充入与放出电荷量，驱动高亮度微型数码管透光显示",
+        "material": "防刮深色透光亚克力窗 + 微型 LED 点阵",
+        "tip": "长期闲置后若电量显示跳变，进行一次完整满充满放即可重新校准库仑计"
+      }
+    }
+  ]
+}

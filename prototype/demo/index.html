@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Blender 接入方式示例 · Teardown Lab</title>
+<style>
+  :root{
+    --bg:#05070a; --panel:#0d1116; --panel2:#131922; --line:#1e2733;
+    --text:#dfe6ef; --dim:#7d8899; --dim2:#4d5765;
+    --accent:#5eb0ff; --infer:#e8a33d;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    background:var(--bg); color:var(--text); overflow:hidden;
+    font:13px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+  }
+  #app{display:flex; height:100vh}
+  #stage{position:relative; flex:1; min-width:0; background:#05070a}
+  #c{display:block; width:100%; height:100%; cursor:grab}
+  #c.grabbing{cursor:grabbing}
+  #hud{position:absolute; top:14px; left:16px; font-size:11.5px; color:var(--dim); pointer-events:none}
+  #hud b{color:var(--text); font-weight:500; font-size:12.5px}
+  #hud span{display:block; margin-top:4px; font:10.5px/1.6 ui-monospace,Consolas,monospace; color:#8fb4d8}
+  #hint{position:absolute; top:14px; right:16px; font-size:10.5px; color:var(--dim2); text-align:right; line-height:1.8; pointer-events:none}
+  #hint b{color:var(--dim); font-weight:400}
+  aside{
+    width:330px; flex:none; background:var(--panel); border-left:1px solid var(--line);
+    display:flex; flex-direction:column; overflow-y:auto;
+  }
+  .phead{padding:14px; border-bottom:1px solid var(--line)}
+  .phead h1{margin:0; font-size:13px; font-weight:500; letter-spacing:.3px}
+  .phead p{margin:4px 0 0; font-size:11px; color:var(--dim2)}
+  .body{padding:12px 14px; display:flex; flex-direction:column; gap:12px}
+  .row{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+  button{
+    font:inherit; font-size:11.5px; padding:7px 9px; border-radius:6px; cursor:pointer;
+    border:1px solid var(--line); background:var(--panel2); color:var(--text);
+    transition:border-color .12s, background .12s;
+  }
+  button:hover{border-color:#2c3a4b; background:#18202b}
+  button.primary{border-color:rgba(94,176,255,.35); background:rgba(94,176,255,.1); color:#cfe6ff}
+  .drop{
+    border:1px dashed var(--line); border-radius:8px; padding:12px; text-align:center;
+    color:var(--dim2); font-size:11px; cursor:pointer; transition:border-color .12s, color .12s;
+  }
+  .drop:hover,.drop.drag{border-color:rgba(94,176,255,.5); color:var(--dim)}
+  .drop small{font-size:10px; color:var(--dim2)}
+  .stats{
+    font:10.5px/1.7 ui-monospace,Consolas,monospace; color:#8fa5bb;
+    background:#0a0e13; border:1px solid var(--line); border-radius:6px; padding:8px 9px;
+  }
+  .stats b{color:var(--text); font-weight:500}
+  .field label{display:block; font-size:10.5px; color:var(--dim2); margin-bottom:5px}
+  input[type=range]{
+    -webkit-appearance:none; appearance:none; width:100%; height:3px; border-radius:2px;
+    background:#1c2734; outline:none; margin:0;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:12px; height:12px; border-radius:50%;
+    background:var(--accent); border:2px solid #05070a; cursor:pointer;
+  }
+  .plist{display:flex; flex-direction:column; gap:3px; max-height:190px; overflow-y:auto}
+  .pitem{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:5px 7px; border:1px solid transparent; border-radius:5px; background:transparent;
+    color:var(--dim); font:11px/1.5 inherit; cursor:pointer; text-align:left;
+  }
+  .pitem:hover{background:var(--panel2); color:var(--text)}
+  .pitem.on{background:rgba(94,176,255,.09); border-color:rgba(94,176,255,.3); color:var(--text)}
+  .pitem span:last-child{font:9.5px/1 ui-monospace,Consolas,monospace; color:var(--dim2)}
+  .cards{display:flex; flex-direction:column; gap:6px}
+  .card{border:1px solid var(--line); border-radius:7px; padding:8px 9px; font-size:10.5px; color:var(--dim); background:#0a0e13}
+  .card b{display:block; color:var(--text); font-size:11px; margin-bottom:3px; font-weight:500}
+  .card em{font-style:normal; color:var(--infer)}
+  .foot{font-size:10px; color:var(--dim2); line-height:1.7}
+  .foot a{color:var(--dim)}
+  .note{font-size:10.5px; color:var(--dim2); line-height:1.7}
+  .warn{color:var(--infer)}
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="stage">
+    <canvas id="c"></canvas>
+    <div id="hud"><b>Blender 接入方式示例</b><span id="statline">选择方案 A / B 加载示例资产</span></div>
+    <div id="hint"><b>拖动</b> 旋转<br/><b>右键</b> 平移 · <b>滚轮</b> 缩放</div>
+  </main>
+  <aside>
+    <div class="phead">
+      <h1>Blender 管线样例</h1>
+      <p>同一套网格 · 两种接入方式 · 相同的点云渲染</p>
+    </div>
+    <div class="body">
+      <p class="note">示例网格由脚本生成，仅演示管线。真实项目里把 Blender 导出的 GLB 拖进来，即按节点名切分零件，可直接看效果。</p>
+      <div class="row">
+        <button id="loadA" class="primary">方案 A · GLB</button>
+        <button id="loadB">方案 B · JSON</button>
+      </div>
+      <div class="drop" id="drop">点击或拖入 <b>.glb</b> 文件<br/><small>未压缩、无 Draco；按节点名分零件</small></div>
+      <input type="file" id="file" accept=".glb,model/gltf-binary" hidden/>
+      <div class="stats" id="stats">尚未加载</div>
+      <div class="field">
+        <label>爆炸强度</label>
+        <input type="range" id="explode" min="0" max="100" value="0"/>
+      </div>
+      <div class="field">
+        <label>零件（点击隔离，再点取消）</label>
+        <div id="parts" class="plist"><span class="note">—</span></div>
+      </div>
+      <div class="field">
+        <label>两种接入方式</label>
+        <div class="cards">
+          <div class="card"><b>方案 A · Blender → GLB</b>
+            标准 glTF 二进制，带节点/材质/层级，Blender 原生导出；运行时需要 GLTFLoader 或解析器。本次文件 <em id="szA">--</em>。
+          </div>
+          <div class="card"><b>方案 B · Blender → 自定义 JSON</b>
+            零运行时依赖，层/零件/材质/拟合参数可以完全自定义；需要自己写导出脚本，体积更大。本次文件 <em id="szB">--</em>。
+          </div>
+        </div>
+      </div>
+      <p class="foot">
+        示例文件：<a href="./asset.glb">asset.glb</a> · <a href="./asset.json">asset.json</a><br/>
+        方案 A 用到的解析器在本示例中是内嵌的极简实现；正式接入可换官方 GLTFLoader。
+      </p>
+    </div>
+  </aside>
+</div>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>

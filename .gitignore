@@ -1,0 +1,9 @@
+shots/
+screenshots/
+.qoder/
+*.qoder.site
+.env*
+!.env.example
+node_modules/
+*.log
+*.bak

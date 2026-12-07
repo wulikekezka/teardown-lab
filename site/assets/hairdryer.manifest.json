@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "device": "hairdryer",
+  "meta": {
+    "W": 120,
+    "D": 72,
+    "fit": { "scale": 1000, "offset": [0, 0, 0], "rotYDeg": 0 },
+    "spec": {
+      "statusSize": "约 118 × 197 × 69 mm",
+      "gap": 34,
+      "viewDist": 590,
+      "viewMin": 180,
+      "focusMin": 90,
+      "totalPoints": 340000,
+      "defaultGroup": "barrel"
+    }
+  },
+  "materials": {
+    "aluminum": 1,
+    "anodized_c63f3c": 5,
+    "copper": 6,
+    "mold_compound_black": 3,
+    "plastic": 0,
+    "soldermask_green_matte": 2,
+    "stainless": 1
+  },
+  "groups": [
+    {
+      "id": "control_pcb",
+      "name": "恒温驱动主板",
+      "color": "#246e50",
+      "count": 16000,
+      "outer": false,
+      "visibleAtRest": false,
+      "baseMat": 2,
+      "wireBase": 0.12,
+      "explodeDir": [0, -1, 0],
+      "explodeTravel": 58,
+      "parts": "握把内置无刷电调驱动板 · 恒温 PID 芯片 · 风速与冷热档位滑键"
+    },
+    {
+      "id": "heater",
+      "name": "发热丝与温控",
+      "color": "#cc6e36",
+      "count": 20000,
+      "outer": false,
+      "visibleAtRest": false,
+      "baseMat": 6,
+      "wireBase": 0.12,
+      "explodeDir": [1, 0, 0],
+      "explodeTravel": 76,
+      "parts": "十字耐高温云母架 · 螺旋镍铬电热丝 · NTC 实时测温探头"
+    },
+    {
+      "id": "barrel",
+      "name": "T 型隔热外壳",
+      "color": "#e8edf4",
+      "count": 28000,
+      "outer": true,
+      "visibleAtRest": true,
+      "baseMat": 0,
+      "wireBase": 0.06,
+      "explodeDir": [0, 0, 0],
+      "explodeTravel": 0,
+      "parts": "流线型短风筒隔热腔 · 8° 人体工学握把 · 金属风口装饰环 · 电源护线尾套"
+    },
+    {
+      "id": "motor",
+      "name": "高速无刷风机",
+      "color": "#c4cdd8",
+      "count": 20000,
+      "outer": false,
+      "visibleAtRest": false,
+      "baseMat": 1,
+      "wireBase": 0.12,
+      "explodeDir": [-1, 0, 0],
+      "explodeTravel": 54,
+      "parts": "11 万转三相无刷直流电机 · 紫铜漆包线定子 · 9 叶 CNC 涡轮叶轮"
+    },
+    {
+      "id": "filter",
+      "name": "进风滤网尾盖",
+      "color": "#adb7c4",
+      "count": 16000,
+      "outer": true,
+      "visibleAtRest": true,
+      "baseMat": 1,
+      "wireBase": 0.08,
+      "explodeDir": [-1, 0, 0],
+      "explodeTravel": 96,
+      "parts": "磁吸不锈钢尾盖环 · 双层防吸发精密进风滤网"
+    }
+  ],
+  "parts": [
+    {
+      "group": "control_pcb",
+      "name": "握把电调与恒温控制板",
+      "nodes": ["handle_control_pcb", "esc_driver_ic"],
+      "edu": {
+        "tag": "电路主板",
+        "role": "将交流市电整流变频驱动高速无刷马达，并根据测温反馈毫秒级稳定风温",
+        "principle": "内置 PID 恒温算法与可控硅动态调节发热丝通断比例，防止出风口温度持续攀升烫伤头皮",
+        "material": "高耐压安规阻燃 PCB + 无刷电调芯片",
+        "tip": "电吹风属于 1600W 级强电家电，切勿在潮湿环境或未彻底断电状态下自行拆修"
+      }
+    },
+    {
+      "group": "control_pcb",
+      "name": "风速与冷热档位开关",
+      "nodes": ["speed_heat_switches/part34", "speed_heat_switches/part35"],
+      "edu": {
+        "tag": "操控输入",
+        "role": "快速切换多档风速与冷风/温风/冷热循环模式",
+        "principle": "一键冷风档直接切断发热丝回路，仅保留高速电机送风帮助头发定型",
+        "material": "耐高温工程塑料拨键 + 镀银大电流触点",
+        "tip": "头发吹至八成干时切冷风收尾，可让毛鳞片闭合得更服帖顺滑"
+      }
+    },
+    {
+      "group": "heater",
+      "name": "云母支架螺旋电热丝",
+      "nodes": [
+        "mica_insulator/part22", "mica_insulator/part23",
+        "nichrome_heater_coils/part24", "nichrome_heater_coils/part25", "nichrome_heater_coils/part26",
+        "nichrome_heater_coils/part27", "nichrome_heater_coils/part28", "nichrome_heater_coils/part29", "nichrome_heater_coils/part30"
+      ],
+      "edu": {
+        "tag": "加热核心",
+        "role": "通电发热把高速冷气流均匀加热为设定温度的舒适暖风",
+        "principle": "高电阻镍铬合金丝利用焦耳热效应瞬间生热，耐高温绝缘云母十字架稳固支撑防止碰壳短路",
+        "material": "天然绝缘云母板 + 镍铬发热合金丝",
+        "tip": "发热丝旁均串联一次性热熔断保险丝，一旦风机卡死温度飙升会自动熔断保安全"
+      }
+    },
+    {
+      "group": "heater",
+      "name": "NTC 实时测温传感器",
+      "nodes": ["ntc_temp_sensor"],
+      "edu": {
+        "tag": "智能温控",
+        "role": "每秒监测出风口温度上百次，为恒温护发提供实时数据闭环",
+        "principle": "负温度系数热敏电阻阻值随温度升高精确下降，主控芯片据此即时微调加热功率",
+        "material": "玻璃封装半导体热敏陶瓷珠",
+        "tip": "这也是高速吹风机即使贴近头发吹也不容易烤焦发丝的关键元件"
+      }
+    },
+    {
+      "group": "barrel",
+      "name": "T 型流线隔热外壳",
+      "nodes": ["t_barrel_housing", "nozzle_trim_rings/part2", "nozzle_trim_rings/part3", "cord_strain_boot"],
+      "accent": 1,
+      "accentNodes": ["t_barrel_housing"],
+      "edu": {
+        "tag": "结构外壳",
+        "role": "构成低阻力气动风道并隔绝内部加热高温，8° 倾角握把减轻手腕疲劳",
+        "principle": "短风筒设计让整机重心贴近掌心，配合双层导流冷风隔热层确保外壳不烫手",
+        "material": "耐高温阻燃尼龙/PC 复合材料 + 金属装饰环",
+        "tip": "底部加长橡胶护线尾套能防止电源线反复弯折导致铜芯疲劳断线"
+      }
+    },
+    {
+      "group": "motor",
+      "name": "11 万转高速无刷电机",
+      "nodes": ["brushless_motor", "motor_copper_stator"],
+      "edu": {
+        "tag": "动力执行",
+        "role": "高速电吹风的“微型喷气引擎”，以超高转速产生强劲集中气流",
+        "principle": "取消易磨损打火花的碳刷，由三相电子换向磁场驱动稀土永磁转子高速静音旋转",
+        "material": "铝合金定子壳 + 高纯度铜漆包线绕组 + 陶瓷轴承",
+        "tip": "传统吹风机靠高温“烤干”头发，高速吹风机靠超高风速直接把水分“吹散”更护发"
+      }
+    },
+    {
+      "group": "motor",
+      "name": "9 叶精密涡轮叶轮",
+      "nodes": [
+        "turbine_impeller/part12", "turbine_impeller/part13", "turbine_impeller/part14",
+        "turbine_impeller/part15", "turbine_impeller/part16", "turbine_impeller/part17",
+        "turbine_impeller/part18", "turbine_impeller/part19", "turbine_impeller/part20", "turbine_impeller/part21"
+      ],
+      "edu": {
+        "tag": "气动增压",
+        "role": "把电机的高速旋转动能高效转化为高风压、大流量轴向气流",
+        "principle": "经过严格动平衡校正的航空级铝叶轮可承受十万转级离心力，且把高频噪音推向人耳不敏感频段",
+        "material": "CNC 五轴精密加工航空铝合金",
+        "tip": "哪怕叶轮粘上一小块灰尘破坏动平衡，十万转下也会产生明显嗡嗡震动"
+      }
+    },
+    {
+      "group": "filter",
+      "name": "磁吸防吸发进风滤网",
+      "nodes": [
+        "intake_filter_ring",
+        "intake_filter_mesh/part6", "intake_filter_mesh/part7", "intake_filter_mesh/part8", "intake_filter_mesh/part9"
+      ],
+      "edu": {
+        "tag": "防护进风",
+        "role": "拦截长发丝、棉絮与灰尘，保护内部高速涡轮叶轮不被缠绕卡死",
+        "principle": "微米级金属蚀刻网孔在保证充沛进风面积的同时过滤细小颗粒，磁吸结构便于随手取下清理",
+        "material": "304 不锈钢精密滤网 + 磁吸卡环",
+        "tip": "滤网积灰堵塞会导致风量变小甚至触发过热保护自动停机，建议每月清理一次"
+      }
+    }
+  ]
+}

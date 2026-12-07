@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "device": "smartphone",
+  "meta": {
+    "W": 74,
+    "D": 12,
+    "fit": { "scale": 1000, "offset": [0, 0, 0], "rotYDeg": 0 },
+    "spec": {
+      "statusSize": "约 74 × 150 × 8.6 mm",
+      "gap": 26,
+      "viewDist": 410,
+      "viewMin": 140,
+      "focusMin": 70,
+      "totalPoints": 340000,
+      "defaultGroup": "screen"
+    }
+  },
+  "materials": {
+    "acrylic": 3,
+    "aluminum": 1,
+    "anodized_28749c": 3,
+    "brass": 6,
+    "copper": 6,
+    "mold_compound_black": 3,
+    "plastic": 0,
+    "soldermask_green_matte": 2,
+    "stainless": 1
+  },
+  "groups": [
+    {
+      "id": "back",
+      "name": "背板与三摄模组",
+      "color": "#e3e9f2",
+      "count": 26000,
+      "outer": true,
+      "visibleAtRest": true,
+      "baseMat": 0,
+      "wireBase": 0.06,
+      "explodeDir": [0, 0, -1],
+      "explodeTravel": 66,
+      "parts": "磨砂高铝硅玻璃背板 · 矩阵三摄影像模组 · 无线充电铜线圈"
+    },
+    {
+      "id": "battery",
+      "name": "电池与声学马达",
+      "color": "#b5bfc9",
+      "count": 18000,
+      "outer": false,
+      "visibleAtRest": false,
+      "baseMat": 1,
+      "wireBase": 0.12,
+      "explodeDir": [0, 0, -1],
+      "explodeTravel": 34,
+      "parts": "高密软包锂聚合物电池 · X 轴线性震动马达 · 底部立体声扬声器"
+    },
+    {
+      "id": "board",
+      "name": "主板与核心芯片",
+      "color": "#246e50",
+      "count": 20000,
+      "outer": false,
+      "visibleAtRest": false,
+      "baseMat": 2,
+      "wireBase": 0.12,
+      "explodeDir": [0, 0, 1],
+      "explodeTravel": 14,
+      "parts": "L 型高密主逻辑 PCB · SoC 处理器与 EMI 屏蔽罩 · Type-C 尾插小板"
+    },
+    {
+      "id": "frame",
+      "name": "金属中框与散热",
+      "color": "#b8c2cf",
+      "count": 22000,
+      "outer": true,
+      "visibleAtRest": true,
+      "baseMat": 1,
+      "wireBase": 0.08,
+      "explodeDir": [0, 0, 1],
+      "explodeTravel": 42,
+      "parts": "CNC 航空铝直角中框与侧键 · VC 真空腔均热散热板"
+    },
+    {
+      "id": "screen",
+      "name": "OLED 屏幕总成",
+      "color": "#1a222d",
+      "count": 24000,
+      "outer": true,
+      "visibleAtRest": true,
+      "baseMat": 3,
+      "wireBase": 0.06,
+      "explodeDir": [0, 0, 1],
+      "explodeTravel": 70,
+      "parts": "微晶强化盖板玻璃 · OLED 柔性显示面板 · 顶部前置传感挖孔 · FPC 排线"
+    }
+  ],
+  "parts": [
+    {
+      "group": "back",
+      "name": "磨砂玻璃背板",
+      "nodes": ["back_glass"],
+      "accent": 1,
+      "edu": {
+        "tag": "结构外壳",
+        "role": "保护机身内部元件，同时允许无线充电磁场与 5G 射频信号穿透",
+        "principle": "金属背板会屏蔽电磁波，因此支持无线充电的手机普遍采用高强度玻璃背板",
+        "material": "AG 蚀刻磨砂高铝硅玻璃",
+        "tip": "摔裂背板后需注意防进水受潮，以免水汽腐蚀无线充电线圈与主板"
+      }
+    },
+    {
+      "group": "back",
+      "name": "后置三摄影像模组",
+      "nodes": [
+        "camera_plateau",
+        "camera_lens_rings/part22", "camera_lens_rings/part23", "camera_lens_rings/part24",
+        "camera_lens_glass/part25", "camera_lens_glass/part26", "camera_lens_glass/part27",
+        "camera_flash"
+      ],
+      "edu": {
+        "tag": "光学影像",
+        "role": "集成广角主摄、超广角与长焦三颗光学镜头及补光灯",
+        "principle": "多组非球面镜片把光线折射汇聚到大底 CMOS 传感器，实现多焦段无损变焦",
+        "material": "蓝宝石镜片盖板 + CNC 金属镜头环",
+        "tip": "镜头模组凸起是因为大底传感器与光学防抖机构需要足够的物理焦距空间"
+      }
+    },
+    {
+      "group": "back",
+      "name": "无线充电铜线圈",
+      "nodes": ["coil_ferrite", "wireless_coil/part30", "wireless_coil/part31", "wireless_coil/part32", "wireless_coil/part33"],
+      "edu": {
+        "tag": "无线感应",
+        "role": "接收充电底座的交变磁场并转化为直流电为电池充电，同时兼顾 NFC 刷卡",
+        "principle": "利用法拉第电磁感应定律，背面铁氧体隔磁片减少涡流发热并保护电池",
+        "material": "高纯度漆包铜绕组 + 铁氧体隔磁片",
+        "tip": "无线充电时若在手机壳内夹入普通金属片，可能产生涡流导致异常发烫"
+      }
+    },
+    {
+      "group": "battery",
+      "name": "软包锂聚合物电池",
+      "nodes": ["lipo_battery", "battery_kapton"],
+      "edu": {
+        "tag": "能源供电",
+        "role": "整机能量仓库，通常占据智能手机内部 50% 以上体积",
+        "principle": "锂离子在正负极间往返迁移完成充放电，顶部黄色胶带保护安全管理保护板",
+        "material": "铝塑复合膜 + 高能量密度锂电芯",
+        "tip": "拆修手机时切忌用金属尖锐物撬电池，刺破铝塑膜有短路起火风险"
+      }
+    },
+    {
+      "group": "battery",
+      "name": "X 轴线性震动马达",
+      "nodes": ["x_linear_motor"],
+      "edu": {
+        "tag": "动力执行",
+        "role": "提供清脆、瞬时响应的打字触感与来电震动反馈",
+        "principle": "通电线圈驱动内部钨钢振子沿水平轴往复运动，启停速度远快于老式转子马达",
+        "material": "不锈钢外壳 + 铜线圈 + 高密度钨钢质量块",
+        "tip": "干脆利落的“哒哒”键盘震动几乎全靠这颗独立线性马达实现"
+      }
+    },
+    {
+      "group": "battery",
+      "name": "底部立体声扬声器",
+      "nodes": ["bottom_speaker"],
+      "edu": {
+        "tag": "声学发声",
+        "role": "与顶部听筒协同构成双扬声器立体声外放系统",
+        "principle": "音圈在磁隙中随音频电流振动推动振膜，密封音腔内部填充吸音微粒等效扩大声学容积",
+        "material": "工程塑料密封音腔 + 钕磁铁动圈",
+        "tip": "外放声音突然变小且发闷时，先检查底部出音孔是否被灰尘堵塞"
+      }
+    },
+    {
+      "group": "board",
+      "name": "L 型主逻辑电路板 (PCB)",
+      "nodes": ["main_pcb"],
+      "edu": {
+        "tag": "电路主板",
+        "role": "承载处理器、内存、闪存与 5G 射频前端的“神经中枢”",
+        "principle": "采用 10 层以上高密堆叠 PCB，L 型轮廓为超大电池腾出宝贵机身空间",
+        "material": "多层 FR-4 玻纤基板 + 沉金铜箔走线",
+        "tip": "手机进水后最怕主板带电短路，应立刻关机送修而非尝试开机测试"
+      }
+    },
+    {
+      "group": "board",
+      "name": "SoC 主控芯片与 EMI 屏蔽罩",
+      "nodes": ["soc_chip", "emi_shield"],
+      "edu": {
+        "tag": "核心芯片",
+        "role": "集成 CPU、GPU、AI 引擎与图像处理器，决定整机算力与能效",
+        "principle": "数十亿级纳米晶体管高速协同运算，不锈钢屏蔽罩阻隔电磁干扰并辅助导热",
+        "material": "单晶硅晶圆封装 + 不锈钢 EMI 屏蔽罩",
+        "tip": "玩大型游戏时机身最温热的位置通常就在这颗 SoC 芯片正上方"
+      }
+    },
+    {
+      "group": "board",
+      "name": "底部 Type-C 充电尾插板",
+      "nodes": ["sub_pcb", "usbc_port"],
+      "edu": {
+        "tag": "接口传输",
+        "role": "负责快充接口、高速数据传输、主麦克风与部分天线连接",
+        "principle": "独立尾插小板设计让易损耗的充电口损坏时只需低成本更换小板，无需换主板",
+        "material": "PCB 基板 + 不锈钢 USB-C 母座",
+        "tip": "充电松动或接触不良，多半是接口底部压实了口袋棉絮，清理后常可恢复"
+      }
+    },
+    {
+      "group": "frame",
+      "name": "CNC 金属中框与侧键",
+      "nodes": ["cnc_mid_frame/part5", "cnc_mid_frame/part6", "cnc_mid_frame/part7", "cnc_mid_frame/part8"],
+      "edu": {
+        "tag": "结构骨架",
+        "role": "整机抗弯折的“脊椎骨”，同时充当天线边框与内部元件安装基准",
+        "principle": "整块金属经 CNC 精密铣削成型，并设计天线注塑断点避免信号被屏蔽",
+        "material": "航空铝合金 / 钛合金 CNC 加工",
+        "tip": "中框一旦摔歪变形，强行安装新屏幕容易因局部应力导致屏幕再次破裂"
+      }
+    },
+    {
+      "group": "frame",
+      "name": "VC 均热散热模组",
+      "nodes": ["vc_cooling_plate", "vc_copper_core"],
+      "edu": {
+        "tag": "散热结构",
+        "role": "把芯片局部高热迅速均匀铺开到整机大面积散出，防止发热降频",
+        "principle": "密封紫铜微腔内的微量液态工质遇热汽化流向低温区冷凝回流，实现高效相变传热",
+        "material": "超薄紫铜真空均热腔 + 金属导热背板",
+        "tip": "高负载时机身整体微温反而是散热效率高的表现，说明热量顺利导出了芯片"
+      }
+    },
+    {
+      "group": "screen",
+      "name": "OLED 盖板显示总成",
+      "nodes": ["screen_glass", "screen_active", "screen_island", "screen_fpc"],
+      "edu": {
+        "tag": "显示交互",
+        "role": "人机交互窗口，同时完成高刷画面显示与指尖多点电容触控识别",
+        "principle": "OLED 像素独立自发光、纯黑不耗电；表层透明电极阵列检测手指微弱电容变化",
+        "material": "微晶强化盖板玻璃 + 柔性 OLED 面板 + FPC 排线",
+        "tip": "若仅外屏玻璃摔裂而画面和触控完好，通常可单独更换外层玻璃盖板"
+      }
+    }
+  ]
+}

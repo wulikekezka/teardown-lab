@@ -1,0 +1,51 @@
+{
+  "asset": "over-ear-cad",
+  "version": 4,
+  "generator": "build123d-opencascade",
+  "meta": {
+    "W": 216,
+    "D": 94,
+    "fit": { "scale": 1000, "offset": [0, 0, 0], "rotYDeg": 180 },
+    "spec": {
+      "gap": 52,
+      "viewDist": 760,
+      "viewMin": 260,
+      "focusMin": 70,
+      "totalPoints": 420000,
+      "defaultGroup": "cupR"
+    }
+  },
+  "groups": [
+    { "id": "padL",    "name": "耳垫·左",   "color": "#383d45", "count": 10000, "outer": true, "visibleAtRest": true, "explodeDir": [1, 0, 0],  "explodeTravel": 20, "parts": "左竖向跑道记忆棉耳垫 · 蛋白皮包裹 · 声学防尘网布" },
+    { "id": "padR",    "name": "耳垫·右",   "color": "#383d45", "count": 10000, "outer": true, "visibleAtRest": true, "explodeDir": [-1, 0, 0], "explodeTravel": 20, "parts": "右竖向跑道记忆棉耳垫 · 蛋白皮包裹 · 声学防尘网布" },
+    { "id": "driverL", "name": "单元·左",   "color": "#b9c2cc", "count": 8000,  "baseMat": 1, "explodeDir": [1, 0, 0],  "explodeTravel": 52, "parts": "40mm 倾斜动圈 · 球顶振膜 · 铜音圈 · 钕磁路" },
+    { "id": "driverR", "name": "单元·右",   "color": "#b9c2cc", "count": 8000,  "baseMat": 1, "explodeDir": [-1, 0, 0], "explodeTravel": 52, "parts": "40mm 倾斜动圈 · 球顶振膜 · 铜音圈 · 钕磁路" },
+    { "id": "cupL",    "name": "耳罩壳·左", "color": "#b6c0cb", "count": 14000, "outer": true, "visibleAtRest": true, "baseMat": 1, "wireBase": 0.06, "explodeDir": [1, 0, 0],  "explodeTravel": 88, "parts": "左大圆角阳极氧化铝合金罩壳 · USB-C 与 3.5mm 接口" },
+    { "id": "cupR",    "name": "耳罩壳·右", "color": "#b6c0cb", "count": 14000, "outer": true, "visibleAtRest": true, "baseMat": 1, "wireBase": 0.06, "explodeDir": [-1, 0, 0], "explodeTravel": 88, "parts": "右大圆角阳极氧化铝合金罩壳 · CNC 数码旋钮 · 降噪切换键" },
+    { "id": "hboard",  "name": "主板与电池", "color": "#3f9c72", "count": 10000, "baseMat": 2, "explodeDir": [0, 1, 0], "explodeTravel": 36, "parts": "蓝牙降噪主板 · 软包锂电池 · 头梁穿线" },
+    { "id": "band",    "name": "头梁与支架", "color": "#c8d0da", "count": 20000, "outer": true, "visibleAtRest": true, "wireBase": 0.06, "explodeDir": [0, 1, 0], "explodeTravel": 74, "parts": "宽幅一体头梁 · 记忆棉头垫 · 不锈钢伸缩臂 · 精密阻尼转轴" }
+  ],
+  "parts": [
+    { "group": "padL", "name": "左记忆棉耳垫", "nodes": ["pad_L", "pad_mesh_L"] },
+    { "group": "padR", "name": "右记忆棉耳垫", "nodes": ["pad_R", "pad_mesh_R"] },
+    { "group": "driverL", "name": "左动圈单元", "nodes": ["driver_baffle_L"], "subs": [
+      { "name": "振膜与盆架", "node": "driver_dome_L" },
+      { "name": "铜音圈与磁路", "nodes": ["driver_coil_L", "driver_magnet_L"] }
+    ] },
+    { "group": "driverR", "name": "右动圈单元", "nodes": ["driver_baffle_R"], "subs": [
+      { "name": "振膜与盆架", "node": "driver_dome_R" },
+      { "name": "铜音圈与磁路", "nodes": ["driver_coil_R", "driver_magnet_R"] }
+    ] },
+    { "group": "cupL", "name": "左铝合金罩壳", "node": "cup_L", "accent": 1 },
+    { "group": "cupL", "name": "接口组", "nodes": ["usbc_jack_L", "audio_jack_L"] },
+    { "group": "cupR", "name": "右铝合金罩壳", "node": "cup_R", "accent": 1 },
+    { "group": "cupR", "name": "数码旋钮与降噪键", "nodes": ["digital_crown", "anc_button"] },
+    { "group": "hboard", "name": "蓝牙降噪主板", "nodes": ["anc_pcb", "anc_soc"] },
+    { "group": "hboard", "name": "软包锂电池", "node": "headphone_battery" },
+    { "group": "hboard", "name": "头梁穿线", "node": "headband_wire" },
+    { "group": "band", "name": "宽幅一体头梁", "node": "headband_arch", "accent": 0.94 },
+    { "group": "band", "name": "记忆棉头垫", "node": "headband_cushion" },
+    { "group": "band", "name": "左伸缩臂与转轴", "nodes": ["telescoping_arm_L", "swivel_collar_L", "cup_hinge_L"] },
+    { "group": "band", "name": "右伸缩臂与转轴", "nodes": ["telescoping_arm_R", "swivel_collar_R", "cup_hinge_R"] }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "asset": "in-hp-cad",
+  "version": 2,
+  "generator": "build123d-opencascade",
+  "meta": {
+    "W": 116,
+    "D": 84,
+    "fit": { "scale": 1000, "offset": [0, 44, 0], "rotYDeg": 0 },
+    "spec": {
+      "gap": 26,
+      "viewDist": 410,
+      "viewMin": 140,
+      "focusMin": 28,
+      "totalPoints": 280000,
+      "defaultGroup": "body",
+      "targetZ": 4
+    }
+  },
+  "groups": [
+    { "id": "cable", "name": "长线材与插头", "color": "#262a32", "count": 35000, "outer": true, "visibleAtRest": true, "explodeDir": [0, -1, 0], "explodeTravel": 28, "parts": "纤细柔顺双圈收纳长线 · 竖向三键线控 · 金属分线器 · 3.5mm 镀金三环插头" },
+    { "id": "body",  "name": "入耳腔体",     "color": "#a8b2be", "count": 26000, "outer": true, "visibleAtRest": true, "baseMat": 1, "wireBase": 0.06, "explodeDir": [0, 0, 0],  "explodeTravel": 0,  "parts": "拉丝铝合金圆润腔体 · 倾斜金属出音嘴 · 防折尾柄" },
+    { "id": "unit",  "name": "声学单元",     "color": "#b9c2cc", "count": 20000, "baseMat": 1, "explodeDir": [-1, 0, 0], "explodeTravel": 22, "parts": "10mm 动圈单元 · 钕磁路 · 分频小板" },
+    { "id": "tip",   "name": "伞状耳塞套",   "color": "#dfe5ed", "count": 12000, "outer": true, "visibleAtRest": true, "wireBase": 0.05, "explodeDir": [-1, 0, 0], "explodeTravel": 46, "parts": "薄壁中空伞状硅胶套 · 内导管芯" }
+  ],
+  "parts": [
+    { "group": "body", "name": "左入耳腔体", "nodes": ["inear_body_L", "inear_nozzle_L", "inear_sr_L"], "accent": 1, "accentNodes": ["inear_body_L"] },
+    { "group": "body", "name": "右入耳腔体", "nodes": ["inear_body_R", "inear_nozzle_R", "inear_sr_R"], "accent": 1, "accentNodes": ["inear_body_R"] },
+    { "group": "tip", "name": "左耳塞套", "node": "inear_tip_L" },
+    { "group": "tip", "name": "右耳塞套", "node": "inear_tip_R" },
+    { "group": "unit", "name": "左声学单元", "nodes": ["inear_driver_L"], "subs": [
+      { "name": "磁路与分频", "nodes": ["inear_magnet_L", "inear_crossover_L"] }
+    ] },
+    { "group": "unit", "name": "右声学单元", "nodes": ["inear_driver_R"], "subs": [
+      { "name": "磁路与分频", "nodes": ["inear_magnet_R", "inear_crossover_R"] }
+    ] },
+    { "group": "cable", "name": "左右纤细支线", "nodes": ["inear_lead_L", "inear_lead_R"] },
+    { "group": "cable", "name": "三键线控麦克风", "node": "inline_remote" },
+    { "group": "cable", "name": "金属分线器与滑扣", "nodes": ["y_splitter", "cable_cinch"] },
+    { "group": "cable", "name": "双圈收纳长主线", "node": "coiled_main_cable" },
+    { "group": "cable", "name": "3.5mm 镀金直插头", "nodes": ["plug_boot", "plug_barrel", "plug_gold_pin", "plug_insulators"] }
+  ]
+}

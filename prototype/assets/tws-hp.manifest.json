@@ -1,0 +1,43 @@
+{
+  "asset": "tws-hp-cad",
+  "version": 2,
+  "generator": "build123d-opencascade",
+  "meta": {
+    "W": 88,
+    "D": 62,
+    "fit": { "scale": 1000, "offset": [0, 0, 0], "rotYDeg": 0 },
+    "spec": {
+      "gap": 24,
+      "viewDist": 265,
+      "viewMin": 85,
+      "focusMin": 26,
+      "totalPoints": 300000,
+      "defaultGroup": "shell"
+    }
+  },
+  "groups": [
+    { "id": "shell", "name": "后壳与耳机柄", "color": "#dfe7f2", "count": 28000, "outer": true, "visibleAtRest": true, "wireBase": 0.05, "explodeDir": [1, 0, 0],  "explodeTravel": 48, "parts": "一体平滑过渡后壳与斜柄 · 贴面降噪网 · 底部镀铬金属充电环" },
+    { "id": "board", "name": "主板与电池",   "color": "#3f9c72", "count": 18000, "baseMat": 2, "explodeDir": [1, 0, 0],  "explodeTravel": 24, "parts": "SiP 降噪主板 · 耳机柄微型柱形锂电池" },
+    { "id": "unit",  "name": "动圈单元",     "color": "#b9c2cc", "count": 18000, "baseMat": 1, "explodeDir": [0, 0, 0],  "explodeTravel": 0,  "parts": "11mm 定制动圈 · 钕磁路 · 金色 FPC 软排线" },
+    { "id": "front", "name": "前腔与导管",   "color": "#d0d7e0", "count": 20000, "outer": true, "visibleAtRest": true, "wireBase": 0.05, "explodeDir": [-1, 0, 0], "explodeTravel": 24, "parts": "无缝匹配贴耳前腔 · 金属声学出音导管" },
+    { "id": "tip",   "name": "伞状耳塞套",   "color": "#eef2f7", "count": 14000, "outer": true, "visibleAtRest": true, "wireBase": 0.05, "explodeDir": [-1, 0, 0], "explodeTravel": 48, "parts": "薄壁中空伞状硅胶耳塞套 · 内导管芯" }
+  ],
+  "parts": [
+    { "group": "shell", "name": "左后壳与耳机柄", "nodes": ["tws_shell_L", "tws_ring_L", "tws_vent_L"], "accent": 1, "accentNodes": ["tws_shell_L"] },
+    { "group": "shell", "name": "右后壳与耳机柄", "nodes": ["tws_shell_R", "tws_ring_R", "tws_vent_R"], "accent": 1, "accentNodes": ["tws_shell_R"] },
+    { "group": "board", "name": "左主板与电池", "nodes": ["tws_pcb_L", "tws_battery_L"] },
+    { "group": "board", "name": "右主板与电池", "nodes": ["tws_pcb_R", "tws_battery_R"] },
+    { "group": "unit", "name": "左动圈单元", "nodes": ["tws_driver_L"], "subs": [
+      { "name": "磁路", "node": "tws_magnet_L" },
+      { "name": "FPC 排线", "node": "tws_fpc_L" }
+    ] },
+    { "group": "unit", "name": "右动圈单元", "nodes": ["tws_driver_R"], "subs": [
+      { "name": "磁路", "node": "tws_magnet_R" },
+      { "name": "FPC 排线", "node": "tws_fpc_R" }
+    ] },
+    { "group": "front", "name": "左前腔与导管", "nodes": ["tws_front_L", "tws_nozzle_L"], "accent": 0.99, "accentNodes": ["tws_front_L"] },
+    { "group": "front", "name": "右前腔与导管", "nodes": ["tws_front_R", "tws_nozzle_R"], "accent": 0.99, "accentNodes": ["tws_front_R"] },
+    { "group": "tip", "name": "左耳塞套", "node": "tws_tip_L" },
+    { "group": "tip", "name": "右耳塞套", "node": "tws_tip_R" }
+  ]
+}

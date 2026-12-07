@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "device": "gamepad",
+  "meta": {
+    "W": 156,
+    "D": 98,
+    "fit": { "scale": 1000, "offset": [0, 0, 0], "rotYDeg": 0 },
+    "spec": {
+      "statusSize": "约 156 × 98 × 46 mm",
+      "gap": 34,
+      "viewDist": 460,
+      "viewMin": 140,
+      "focusMin": 75,
+      "totalPoints": 360000,
+      "defaultGroup": "top_shell"
+    }
+  },
+  "materials": {
+    "plastic": 0,
+    "anodized_2f7cf6": 5,
+    "aluminum": 1,
+    "soldermask_green_matte": 2,
+    "mold_compound_black": 3,
+    "brass": 6,
+    "copper": 6
+  },
+  "groups": [
+    {
+      "id": "bot_shell",
+      "name": "底壳与握把",
+      "color": "#d5dde8",
+      "count": 26000,
+      "outer": true,
+      "visibleAtRest": true,
+      "baseMat": 0,
+      "wireBase": 0.06,
+      "explodeDir": [0, -1, 0],
+      "explodeTravel": 52,
+      "parts": "人体工学流线双握把下壳 · 中央黑色下腹饰件 · 与上壳无缝合模"
+    },
+    {
+      "id": "power_rumble",
+      "name": "电池与双马达",
+      "color": "#c8763e",
+      "count": 16000,
+      "outer": false,
+      "visibleAtRest": false,
+      "baseMat": 1,
+      "wireBase": 0.12,
+      "explodeDir": [0, -1, 0],
+      "explodeTravel": 24,
+      "parts": "1560mAh 软包锂电池 · 保护板绝缘胶带 · 左右握把双音圈触觉马达"
+    },
+    {
+      "id": "pcb",
+      "name": "主控电路板",
+      "color": "#256f50",
+      "count": 20000,
+      "outer": false,
+      "visibleAtRest": false,
+      "baseMat": 2,
+      "wireBase": 0.12,
+      "explodeDir": [0, 0, 0],
+      "explodeTravel": 0,
+      "parts": "异形无线主控 PCB · ARM 处理器 · 屏蔽罩 · 双摇杆云台底座 · USB-C 接口"
+    },
+    {
+      "id": "controls",
+      "name": "摇杆与按键组",
+      "color": "#262c35",
+      "count": 22000,
+      "outer": true,
+      "visibleAtRest": true,
+      "baseMat": 0,
+      "wireBase": 0.08,
+      "explodeDir": [0, 1, 0],
+      "explodeTravel": 26,
+      "parts": "对称双凹面摇杆 · 分离式四向方向键 · 四枚动作键 · 曲面 L1/R1 与 L2/R2 自适应扳机"
+    },
+    {
+      "id": "top_shell",
+      "name": "双色前壳与触控板",
+      "color": "#edf1f7",
+      "count": 30000,
+      "outer": true,
+      "visibleAtRest": true,
+      "baseMat": 0,
+      "wireBase": 0.06,
+      "explodeDir": [0, 1, 0],
+      "explodeTravel": 56,
+      "parts": "白色流线翼型前壳 · 黑色 U 形下巴饰板 · 中央梯形触控板 · 两侧指示灯带"
+    }
+  ],
+  "parts": [
+    {
+      "group": "top_shell",
+      "name": "白色流线前壳",
+      "nodes": ["top_shell_white"],
+      "accent": 1,
+      "edu": {
+        "tag": "结构外壳",
+        "role": "构成双色流线型机身正面，精准限定按键行程并保护内部精密电路",
+        "principle": "与底壳沿精确分模线卡扣合模，翼型收窄握把自然贴合手掌虎口曲线",
+        "material": "细磨砂 ABS 工程塑料",
+        "tip": "拆解双色手柄时，通常先从握把内侧撬下黑色 U 形饰板，再拧出隐藏螺丝"
+      }
+    },
+    {
+      "group": "top_shell",
+      "name": "黑色 U 形下巴饰板",
+      "nodes": ["black_chin_trim"],
+      "edu": {
+        "tag": "外观饰件",
+        "role": "环绕双摇杆区域形成标志性撞色视觉，同时遮盖前方组装卡扣",
+        "principle": "独立卡扣件无需螺丝即可拆装，方便维修摇杆或更换个性化配色面板",
+        "material": "高光/缎面黑色 PC+ABS",
+        "tip": "轻撬下巴饰板两侧即可无损取下，是手柄清灰保养的第一步"
+      }
+    },
+    {
+      "group": "top_shell",
+      "name": "中央梯形触控板与灯带",
+      "nodes": ["touchpad_white", "lightbar_l", "lightbar_r"],
+      "edu": {
+        "tag": "触控交互",
+        "role": "支持多点滑动手势与整体按压点击，两侧光导条实时反馈玩家状态",
+        "principle": "底部藏有独立电容触控小板与微动开关，两侧导光条将主板 RGB LED 光线均匀导出",
+        "material": "哑光触控盖板 + 透明导光亚克力条",
+        "tip": "光导条颜色可在游戏中直观提示血量、电量或当前玩家编号"
+      }
+    },
+    {
+      "group": "controls",
+      "name": "对称双模拟摇杆",
+      "nodes": [
+        "stick_left/part6", "stick_left/part7", "stick_left/part8",
+        "stick_right/part9", "stick_right/part10", "stick_right/part11"
+      ],
+      "edu": {
+        "tag": "操控输入",
+        "role": "对称下置布局，提供 360° 细腻推杆角度控制角色移动与视角",
+        "principle": "球形防尘穹顶配合纤细摇杆柱驱动下方双轴云台，凹面防滑橡胶帽稳固拇指",
+        "material": "TPE 防滑包胶 + 高强度尼龙杆身",
+        "tip": "摇杆漂移多由下方电位器碳膜磨损或积灰导致，改用霍尔磁感应模组可根治"
+      }
+    },
+    {
+      "group": "controls",
+      "name": "分离式四向方向键",
+      "nodes": ["dpad_segmented/part12", "dpad_segmented/part13", "dpad_segmented/part14", "dpad_segmented/part15"],
+      "edu": {
+        "tag": "操控输入",
+        "role": "四枚独立斜面方向按键，减少格斗和菜单操作中的误触串键",
+        "principle": "外观分为四颗箭头键，内部仍由一体十字跷跷板连接防止同时按下相反方向",
+        "material": "微透光高硬耐磨树脂",
+        "tip": "独立分离式外观让拇指能凭触觉清晰分辨上下左右四个方向"
+      }
+    },
+    {
+      "group": "controls",
+      "name": "四枚独立动作键",
+      "nodes": ["face_buttons/part16", "face_buttons/part17", "face_buttons/part18", "face_buttons/part19"],
+      "edu": {
+        "tag": "操控输入",
+        "role": "高频交互动作按键，弧面顶帽贴合拇指滚按动作",
+        "principle": "每颗按键底部带不同防呆凸筋，按下压缩硅胶导电垫接通 PCB 镀金触点",
+        "material": "双层注塑透明封装键帽",
+        "tip": "若按键发粘回弹慢，多是饮料甜渍渗入键壁，拆出键帽温水清洗即可恢复"
+      }
+    },
+    {
+      "group": "controls",
+      "name": "功能键与静音键",
+      "nodes": ["aux_buttons/part20", "aux_buttons/part21", "aux_buttons/part22", "aux_buttons/part23"],
+      "edu": {
+        "tag": "快捷控制",
+        "role": "快速截屏录像、唤出菜单、返回主页与一键静音内置麦克风",
+        "principle": "直接触发主板上的超薄贴片轻触开关，静音键内置橙色状态指示灯",
+        "material": "细磨砂工程塑料",
+        "tip": "长按静音键通常可同时将手柄扬声器与主机声音一键静音"
+      }
+    },
+    {
+      "group": "controls",
+      "name": "曲面 L1/R1 肩键",
+      "nodes": ["l1_r1_bumpers/part24", "l1_r1_bumpers/part25"],
+      "edu": {
+        "tag": "操控输入",
+        "role": "食指自然搭放的快捷肩键，触发行程短、响应迅捷",
+        "principle": "贴合肩部弧度的按键帽下压导电硅胶或微动开关，实现高频点按",
+        "material": "磨砂黑色 ABS 工程塑料",
+        "tip": "食指自然弯曲时正好落在 L1/R1 与下方 L2/R2 之间，切换极省力"
+      }
+    },
+    {
+      "group": "controls",
+      "name": "L2/R2 自适应线性扳机",
+      "nodes": ["l2_r2_triggers/part26", "l2_r2_triggers/part27"],
+      "edu": {
+        "tag": "力反馈扳机",
+        "role": "不仅感知 256 级按压深度，还能动态改变扳机阻力模拟拉弓与刹车感",
+        "principle": "内部微型减速电机与蜗杆齿轮可实时顶住扳机连杆，产生可变阻尼甚至段落卡点",
+        "material": "高韧性 POM 塑料 + 扭力复位弹簧",
+        "tip": "这是次世代手柄最具代表性的黑科技之一，能直观区分不同枪械的扣动阻力"
+      }
+    },
+    {
+      "group": "pcb",
+      "name": "异形无线主控 PCB",
+      "nodes": ["main_pcb"],
+      "edu": {
+        "tag": "电路主板",
+        "role": "整机神经中枢，高速汇总摇杆、按键、六轴陀螺仪与触控板信号",
+        "principle": "异形板框绕开握把与扳机空间，通过低延迟蓝牙与主机实时双向通信",
+        "material": "多层 FR-4 绿油玻纤基板 + 沉金触点",
+        "tip": "板载六轴惯性测量单元（IMU）可让手柄支持体感瞄准与方向盘操控"
+      }
+    },
+    {
+      "group": "pcb",
+      "name": "主控芯片、屏蔽罩与 USB-C 口",
+      "nodes": ["soc_chip", "emi_shield", "usbc_port"],
+      "edu": {
+        "tag": "核心芯片",
+        "role": "负责音频编解码、触觉波形驱动、蓝牙射频与有线快充数据传输",
+        "principle": "主控芯片实时把游戏音频流转化为精准振动波形送往左右音圈马达",
+        "material": "单晶硅封装芯片 + 不锈钢 EMI 屏蔽罩 + USB-C 母座",
+        "tip": "有线直连 USB-C 时可同时充电并获得更低的竞技输入延迟"
+      }
+    },
+    {
+      "group": "pcb",
+      "name": "左右摇杆云台模组",
+      "nodes": [
+        "gimbal_left/part32", "gimbal_left/part33", "gimbal_left/part34",
+        "gimbal_right/part35", "gimbal_right/part36", "gimbal_right/part37"
+      ],
+      "edu": {
+        "tag": "精密传感",
+        "role": "把摇杆帽的二维倾斜精确分解为 X/Y 两路连续模拟电压信号",
+        "principle": "两片正交碳膜电位器随摇杆轴转动改变分压比，内置复位弹簧保证松手回中",
+        "material": "冲压金属外壳 + 弹簧回中机构 + 电位器",
+        "tip": "云台直接焊在主板上，维修更换时需使用热风枪或吸锡器拆焊 14 根引脚"
+      }
+    },
+    {
+      "group": "power_rumble",
+      "name": "1560mAh 软包锂电池",
+      "nodes": ["lipo_battery", "battery_kapton"],
+      "edu": {
+        "tag": "能源供电",
+        "role": "为触觉马达、自适应扳机、灯带与蓝牙无线通信提供持久电力",
+        "principle": "3.65V 聚合物软包锂电装在独立塑料支架内，黄色高温胶带保护顶部电路保护板",
+        "material": "铝塑膜锂聚合物电芯 + Kapton 绝缘胶带",
+        "tip": "电池采用插头直连主板，续航衰减后只需拆底壳拔插即可轻松更换新电池"
+      }
+    },
+    {
+      "group": "power_rumble",
+      "name": "双音圈细腻触觉马达",
+      "nodes": ["haptic_motors/part40", "haptic_motors/part41", "haptic_coils/part42", "haptic_coils/part43"],
+      "edu": {
+        "tag": "细腻触觉",
+        "role": "取代传统笨重偏心转子，细腻模拟雨滴、沙地、冰面与拉弦的真实触感",
+        "principle": "本质像一对装在左右握把内的强力低频扬声器音圈，能按音频波形毫秒级精准起停振动",
+        "material": "铝合金磁缸 + 高纯度铜音圈绕组 + 钕磁体",
+        "tip": "正因采用音圈式线性驱动，才能同时表现极细微的脚步沙沙声和强烈爆炸冲击"
+      }
+    },
+    {
+      "group": "bot_shell",
+      "name": "人体工学流线底壳",
+      "nodes": ["bot_shell_white", "bot_shell_black"],
+      "accent": 0.96,
+      "accentNodes": ["bot_shell_white"],
+      "edu": {
+        "tag": "结构外壳",
+        "role": "顺着掌心弧度收窄承托双手，稳固固定左右音圈马达与底部电路",
+        "principle": "表面覆有微米级防滑纹理提升握持稳定性，与上壳在精确中线零缝隙合模",
+        "material": "微纹理防滑 ABS 工程塑料",
+        "tip": "底壳握把内侧设有精密加强筋，专门用来卡紧双音圈马达减少杂音共振"
+      }
+    }
+  ]
+}

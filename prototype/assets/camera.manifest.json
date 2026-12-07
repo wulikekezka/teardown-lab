@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "device": "camera",
+  "meta": {
+    "W": 130,
+    "D": 94,
+    "fit": { "scale": 1000, "offset": [0, 0, 0], "rotYDeg": 0 },
+    "spec": {
+      "statusSize": "约 129 × 95 × 92 mm",
+      "gap": 34,
+      "viewDist": 520,
+      "viewMin": 160,
+      "focusMin": 80,
+      "totalPoints": 340000,
+      "defaultGroup": "lens"
+    }
+  },
+  "materials": {
+    "acrylic": 3,
+    "aluminum": 1,
+    "anodized_28749c": 1,
+    "anodized_c63f3c": 5,
+    "brass": 6,
+    "mold_compound_black": 3,
+    "plastic": 0,
+    "soldermask_green_matte": 2,
+    "stainless": 1
+  },
+  "groups": [
+    {
+      "id": "back_lcd",
+      "name": "翻转屏与电池",
+      "color": "#262c35",
+      "count": 20000,
+      "outer": true,
+      "visibleAtRest": true,
+      "baseMat": 3,
+      "wireBase": 0.08,
+      "explodeDir": [0, 0, -1],
+      "explodeTravel": 72,
+      "parts": "多角度翻转触控液晶屏 · 可拆卸双串专用锂电池包"
+    },
+    {
+      "id": "isp_board",
+      "name": "ISP 影像主板",
+      "color": "#246e50",
+      "count": 18000,
+      "outer": false,
+      "visibleAtRest": false,
+      "baseMat": 2,
+      "wireBase": 0.12,
+      "explodeDir": [0, 0, -1],
+      "explodeTravel": 34,
+      "parts": "高密 ISP 图像处理器主板 · 金属屏蔽罩 · 高速接口模组"
+    },
+    {
+      "id": "cmos",
+      "name": "CMOS 感光元件",
+      "color": "#267ba8",
+      "count": 16000,
+      "outer": false,
+      "visibleAtRest": false,
+      "baseMat": 1,
+      "wireBase": 0.12,
+      "explodeDir": [0, 0, 1],
+      "explodeTravel": 6,
+      "parts": "大底 CMOS 图像传感器硅片 · 镀金键合框 · 五轴机身防抖悬浮架"
+    },
+    {
+      "id": "body",
+      "name": "镁合金机身壳",
+      "color": "#2b313b",
+      "count": 26000,
+      "outer": true,
+      "visibleAtRest": true,
+      "baseMat": 0,
+      "wireBase": 0.06,
+      "explodeDir": [0, 0, 1],
+      "explodeTravel": 36,
+      "parts": "镁合金机身与人体工学深握柄 · 军舰部电子取景器 · 金属热靴、双拨盘与卡口"
+    },
+    {
+      "id": "lens",
+      "name": "多组光学镜头",
+      "color": "#232830",
+      "count": 26000,
+      "outer": true,
+      "visibleAtRest": true,
+      "baseMat": 0,
+      "wireBase": 0.06,
+      "explodeDir": [0, 0, 1],
+      "explodeTravel": 78,
+      "parts": "阶梯式变焦光学镜筒 · 标志性红色装饰环 · 多层镀膜大口径光学镜片组 · 金属卡口"
+    }
+  ],
+  "parts": [
+    {
+      "group": "back_lcd",
+      "name": "翻转触控液晶取景屏",
+      "nodes": ["flip_lcd_frame", "flip_lcd_glass"],
+      "edu": {
+        "tag": "显示交互",
+        "role": "实时预览取景构图、曝光直方图并支持触控追焦与低角度翻折拍摄",
+        "principle": "微单取消了单反光学反光镜箱，直接将 CMOS 实时采集的数字画面同步输出到屏幕和 EVF",
+        "material": "防反射镀膜玻璃 + 广色域 LCD 模组",
+        "tip": "翻转屏排线藏于侧边铰链转轴内，日常翻折时避免过度用力扭转"
+      }
+    },
+    {
+      "group": "back_lcd",
+      "name": "可拆卸专用锂电池包",
+      "nodes": ["camera_battery"],
+      "edu": {
+        "tag": "能源供电",
+        "role": "为大底传感器、五轴防抖、对焦马达与 4K 高码率视频录制提供充沛电力",
+        "principle": "7.2V 双电芯串联封装并内置智能芯片，精确向机身回报剩余电量与健康度",
+        "material": "阻燃硬壳双串锂离子电池包",
+        "tip": "严寒冬季外拍时电池活性会骤降，把备用电池放在贴身口袋保暖可显著提升续航"
+      }
+    },
+    {
+      "group": "isp_board",
+      "name": "ISP 影像主控电路板",
+      "nodes": ["isp_pcb", "isp_processor", "isp_shield", "io_ports"],
+      "edu": {
+        "tag": "电路主板",
+        "role": "把数千万像素原始光信号瞬间完成降噪、色彩还原与 RAW/4K 编码写入存储卡",
+        "principle": "专用图像信号处理器拥有极高并行数据吞吐能力，配合高速缓存支撑每秒十张以上连拍",
+        "material": "12 层高密 FR-4 主板 + 高速 ISP 芯片 + 金属屏蔽罩",
+        "tip": "长时间录制 4K/8K 视频时主板发热量最大，需配合镁合金机身与导热片散热"
+      }
+    },
+    {
+      "group": "cmos",
+      "name": "大底 CMOS 图像传感器",
+      "nodes": ["ibis_frame", "cmos_ceramic", "cmos_gold_frame", "cmos_sensor_die"],
+      "edu": {
+        "tag": "光学影像",
+        "role": "数字相机的“电子胶卷”，将镜头投射的光子精准转化为数千万像素电信号",
+        "principle": "光电二极管阵列配合拜耳滤光片感知明暗与色彩，外围电磁悬浮防抖架实时微移抵消手抖",
+        "material": "单晶硅感光芯片 + 陶瓷基座 + 金属防抖悬浮架",
+        "tip": "更换镜头时请尽量保持机身卡口朝下，避免灰尘落到 CMOS 表面产生画面黑点"
+      }
+    },
+    {
+      "group": "body",
+      "name": "镁合金防尘机身壳",
+      "nodes": ["camera_body"],
+      "accent": 1,
+      "edu": {
+        "tag": "结构外壳",
+        "role": "保障卡口与传感器平面间亚微米级平行精度，深握柄带来稳固单手持握感",
+        "principle": "压铸镁合金兼具极高刚性与轻量化，顶部军舰部内置高倍率 OLED 电子取景器",
+        "material": "压铸镁合金骨架 + 防滑蒙皮握柄",
+        "tip": "微单取消了五棱镜和反光镜箱，大幅缩短“法兰距”，让机身更轻薄且易于转接镜头"
+      }
+    },
+    {
+      "group": "body",
+      "name": "热靴、双控制拨盘与金属卡口",
+      "nodes": [
+        "body_dials_mount/part2", "body_dials_mount/part3", "body_dials_mount/part4",
+        "body_dials_mount/part5", "body_dials_mount/part6"
+      ],
+      "edu": {
+        "tag": "机械操控",
+        "role": "外接闪光灯/麦克风、盲操调整光圈快门档位，并稳固锁紧可换镜头",
+        "principle": "不锈钢卡口承受长焦大镜头的悬臂弯矩，内部镀金触点实现机身与镜头高速通讯",
+        "material": "精加工铝合金拨盘 + 不锈钢镜头卡口法兰",
+        "tip": "金属卡口长期拆装也不易磨损变形，是专业可换镜头相机可靠性的基石"
+      }
+    },
+    {
+      "group": "lens",
+      "name": "多级变焦光学镜头组",
+      "nodes": ["lens_barrel", "lens_accent_ring", "lens_bayonet", "lens_optics/part10", "lens_optics/part11"],
+      "edu": {
+        "tag": "光学影像",
+        "role": "汇聚景物光线、调节焦距视角并通过可变光圈叶片控制进光量与背景虚化",
+        "principle": "多片凹凸低色散玻璃镜片协同消除像差与紫边，内部静音步进/线性马达驱动镜组毫秒级合焦",
+        "material": "多层防反射镀膜光学玻璃 + 金属镜筒 + 不锈钢卡口",
+        "tip": "大口径镜头进光量更大，夜景暗光画质更纯净且更容易拍出柔美背景虚化"
+      }
+    }
+  ]
+}
